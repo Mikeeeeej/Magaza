@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: html_head(${formTitle})}"></head>
+<body class="dark-theme">
+
+    <!-- Navbar -->
+    <header th:replace="~{fragments :: navbar}"></header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container form-container">
+            
+            <div class="back-nav">
+                <a th:href="@{/}" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Odustani i vrati se</a>
+            </div>
+
+            <!-- Form Card -->
+            <section class="form-card">
+                <h2 class="form-card-title" th:text="${formTitle}">Dodaj novu igračku</h2>
+                <p class="form-card-subtitle">Popunite podatke u nastavku kako biste sačuvali igračku u ponudi.</p>
+                
+                <!-- Error Message -->
+                <div class="alert alert-danger" th:if="${error != null}">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span th:text="${error}">Error details</span>
+                </div>
+
+                <form th:action="${toy.id == null} ? @{/toys/new} : @{/toys/edit/{id}(id=${toy.id})}" th:object="${toy}" method="post" class="store-form">
+                    
+                    <div class="form-row">
+                        <!-- Toy Name -->
+                        <div class="form-group col-12">
+                            <label for="name">Naziv igračke *</label>
+                            <input type="text" id="name" th:field="*{name}" class="form-control" required placeholder="Npr. Monopoly, LEGO Set, Plišani Meda...">
+                        </div>
+                    </div>
+
+                    <div class="form-row grid-3">
+                        <!-- Price -->
+                        <div class="form-group">
+                            <label for="price">Cena (RSD) *</label>
+                            <input type="number" id="price" th:field="*{price}" class="form-control" required step="0.01" min="0.01" placeholder="Unesite cenu u dinarima">
+                        </div>
+
+                        <!-- Stock Quantity -->
+                        <div class="form-group">
+                            <label for="stockQuantity">Količina na stanju *</label>
+                            <input type="number" id="stockQuantity" th:field="*{stockQuantity}" class="form-control" required min="0" placeholder="Zalihe">
+                        </div>
+
+                        <!-- Age Range -->
+                        <div class="form-group">
+                            <label for="ageRange">Uzrast (npr. 3+, 8+, 12+) *</label>
+                            <input type="text" id="ageRange" th:field="*{ageRange}" class="form-control" required placeholder="Uzrast">
+                        </div>
+                    </div>
+
+                    <div class="form-row grid-2">
+                        <!-- Category Select -->
+                        <div class="form-group">
+                            <label for="categoryId">Kategorija *</label>
+                            <select id="categoryId" th:field="*{categoryId}" class="form-control" required>
+                                <option value="" disabled selected>Izaberite kategoriju</option>
+                                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}">Naziv</option>
+                            </select>
+                        </div>
+
+                        <!-- Manufacturer Select -->
+                        <div class="form-group">
+                            <label for="manufacturerId">Proizvođač *</label>
+                            <select id="manufacturerId" th:field="*{manufacturerId}" class="form-control" required>
+                                <option value="" disabled selected>Izaberite proizvođača</option>
+                                <option th:each="brand : ${manufacturers}" th:value="${brand.id}" th:text="${brand.name}">Brend</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="form-group">
+                        <label for="imageUrl">URL Slike igračke (opciono, podrazumeva se placeholder slika)</label>
+                        <input type="url" id="imageUrl" th:field="*{imageUrl}" class="form-control" placeholder="https://images.unsplash.com/...">
+                        <small class="form-text text-muted">Ukoliko ostavite prazno, aplikacija će automatski dodeliti podrazumevanu sliku igračke.</small>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description">Opis igračke</label>
+                        <textarea id="description" th:field="*{description}" rows="5" class="form-control" placeholder="Unesite detaljan opis igračke, pravila igre, dimenzije ili karakteristike..."></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <a th:href="@{/}" class="btn btn-secondary"><i class="fa-solid fa-xmark"></i> Odustani</a>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Sačuvaj igračku</button>
+                    </div>
+
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>

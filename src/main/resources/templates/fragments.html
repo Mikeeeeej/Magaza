@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- HEAD FRAGMENT -->
+<head th:fragment="html_head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title + ' - Magaza Toy Store'}">Magaza</title>
+    <!-- Google Fonts: Inter & Poppins for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for high-quality SVG icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR FRAGMENT -->
+<header th:fragment="navbar" class="app-header">
+    <div class="header-container">
+        <a th:href="@{/}" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-cubes"></i></span>
+            <span class="logo-text">Magaza</span>
+        </a>
+
+        <!-- Search Bar -->
+        <form th:action="@{/}" method="get" class="search-form">
+            <div class="search-input-wrapper">
+                <input type="text" name="q" th:value="${searchQuery}" placeholder="Pretraži igračke, karte, igre..." class="search-input">
+                <button type="submit" class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <!-- Preserve category/brand filter during search if needed, but simple search is fine -->
+        </form>
+
+        <nav class="nav-menu">
+            <a th:href="@{/}" class="nav-link"><i class="fa-solid fa-house"></i> Početna</a>
+            <a th:href="@{/toys/new}" class="nav-link btn-add-toy"><i class="fa-solid fa-plus"></i> Dodaj Igračku</a>
+            <a th:href="@{/about}" class="nav-link"><i class="fa-solid fa-info-circle"></i> O nama</a>
+            
+            <!-- Shopping Cart Link with Badge -->
+            <a th:href="@{/cart}" class="cart-link">
+                <div class="cart-icon-wrapper">
+                    <i class="fa-solid fa-shopping-basket"></i>
+                    <span class="cart-badge" th:text="${cartCount}">0</span>
+                </div>
+                <span class="cart-text">Korpa</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- FOOTER FRAGMENT -->
+<footer th:fragment="footer" class="app-footer">
+    <div class="footer-container">
+        <div class="footer-info">
+            <div class="footer-logo">
+                <span class="logo-icon"><i class="fa-solid fa-cubes"></i></span>
+                <span class="logo-text">Magaza</span>
+            </div>
+            <p class="footer-desc">Magaza je Vaš premium online kutak za dečije igračke, kartaške igre i društvene igre koje povezuju porodice i prijatelje.</p>
+        </div>
+        
+        <div class="footer-links-group">
+            <h4>Brzi Linkovi</h4>
+            <ul>
+                <li><a th:href="@{/}">Sve Igračke</a></li>
+                <li><a th:href="@{/toys/new}">Dodaj Novu Igračku</a></li>
+                <li><a th:href="@{/about}">O nama i kontakt</a></li>
+                <li><a th:href="@{/cart}">Pregled Korpe</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h4>Metropolitan Univerzitet</h4>
+            <p><i class="fa-solid fa-graduation-cap"></i> Predmet: IT355 - Web sistemi 2</p>
+            <p><i class="fa-solid fa-code"></i> Projekat: Prvi projektni zadatak</p>
+            <p class="copyright">&copy; 2026 Magaza Toy Store. Sva prava zadržana.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

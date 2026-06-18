@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: html_head('Početna')}"></head>
+<body class="dark-theme">
+
+    <!-- Navbar -->
+    <header th:replace="~{fragments :: navbar}"></header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Magaza Toy Store</h1>
+                <p>Otkrijte svet mašte, strategije i zabave! Pronađite najlepše dečije igračke, uzbudljive društvene igre i legendarne karte na jednom mestu.</p>
+                <div class="hero-actions">
+                    <a th:href="@{/}" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Istraži ponudu</a>
+                    <a th:href="@{/about}" class="btn btn-secondary"><i class="fa-solid fa-info-circle"></i> Saznaj više</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flash messages -->
+        <div class="alert-container" th:if="${successMessage != null}">
+            <div class="alert alert-success">
+                <i class="fa-solid fa-circle-check"></i>
+                <span th:text="${successMessage}">Success message</span>
+            </div>
+        </div>
+
+        <div class="container store-layout">
+            
+            <!-- Sidebar Filters -->
+            <aside class="sidebar-filters">
+                <div class="filter-card">
+                    <h3><i class="fa-solid fa-filter"></i> Kategorije</h3>
+                    <ul class="filter-list">
+                        <li>
+                            <a th:href="@{/}" th:classappend="${selectedCategory == null && selectedBrand == null && searchQuery == null} ? 'active' : ''" class="filter-item">
+                                <i class="fa-solid fa-list-ul"></i> Sve igračke
+                            </a>
+                        </li>
+                        <li th:each="cat : ${categories}">
+                            <a th:href="@{/(cat=${cat.id})}" th:classappend="${selectedCategory != null && selectedCategory.id == cat.id} ? 'active' : ''" class="filter-item">
+                                <i th:class="'fa-solid fa-' + ${cat.icon}"></i>
+                                <span th:text="${cat.name}">Naziv</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="filter-card">
+                    <h3><i class="fa-solid fa-copyright"></i> Proizvođači</h3>
+                    <ul class="filter-list">
+                        <li th:each="brand : ${manufacturers}">
+                            <a th:href="@{/(brand=${brand.id})}" th:classappend="${selectedBrand != null && selectedBrand.id == brand.id} ? 'active' : ''" class="filter-item">
+                                <i class="fa-solid fa-tags"></i>
+                                <span th:text="${brand.name}">Brend</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Toy Catalog -->
+            <section class="toy-catalog">
+                <div class="catalog-header">
+                    <h2 class="section-title" th:text="${filterTitle}">Sve Igračke</h2>
+                    
+                    <!-- Reset filter button if active -->
+                    <a th:href="@{/}" class="btn btn-clear-filters" th:if="${selectedCategory != null || selectedBrand != null || searchQuery != null}">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Poništi filtere
+                    </a>
+                </div>
+
+                <!-- Empty state if no toys found -->
+                <div class="empty-state" th:if="${#lists.isEmpty(toys)}">
+                    <div class="empty-icon"><i class="fa-solid fa-face-frown"></i></div>
+                    <h3>Nažalost, nema igračaka koje odgovaraju Vašoj pretrazi.</h3>
+                    <p>Pokušajte sa drugim ključnim rečima ili izaberite drugu kategoriju.</p>
+                    <a th:href="@{/}" class="btn btn-primary">Prikaži sve igračke</a>
+                </div>
+
+                <!-- Toy Grid -->
+                <div class="toy-grid" th:if="${not #lists.isEmpty(toys)}">
+                    <article class="toy-card" th:each="toy : ${toys}">
+                        
+                        <!-- Toy Badge (Age recommendation) -->
+                        <div class="toy-badge" th:text="${toy.ageRange}">8+</div>
+                        
+                        <!-- Toy Image -->
+                        <div class="toy-image-wrapper">
+                            <img th:src="${toy.imageUrl}" th:alt="${toy.name}" class="toy-image">
+                            
+                            <!-- Action overlay -->
+                            <div class="card-overlay">
+                                <a th:href="@{/toys/{id}(id=${toy.id})}" class="btn btn-view-details"><i class="fa-solid fa-eye"></i> Brzi pregled</a>
+                            </div>
+                        </div>
+
+                        <!-- Toy Info -->
+                        <div class="toy-info">
+                            <h3 class="toy-title" th:text="${toy.name}">Naziv igračke</h3>
+                            <p class="toy-description" th:text="${toy.description}">Opis...</p>
+                            
+                            <!-- Price & Stock -->
+                            <div class="toy-meta">
+                                <span class="toy-price" th:text="${#numbers.formatDecimal(toy.price, 1, 'POINT', 2, 'COMMA') + ' RSD'}">3.499,00 RSD</span>
+                                
+                                <span class="toy-stock in-stock" th:if="${toy.stockQuantity > 0}">
+                                    <i class="fa-solid fa-circle-check"></i> <span th:text="${toy.stockQuantity} + ' na stanju'">15 na stanju</span>
+                                </span>
+                                <span class="toy-stock out-of-stock" th:if="${toy.stockQuantity == 0}">
+                                    <i class="fa-solid fa-circle-xmark"></i> Nema na stanju
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Toy Footer actions (CRUD & Cart) -->
+                        <div class="toy-card-actions">
+                            <!-- Add to Cart Form -->
+                            <form th:action="@{/cart/add}" method="post" class="add-to-cart-form" th:if="${toy.stockQuantity > 0}">
+                                <input type="hidden" name="toyId" th:value="${toy.id}">
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-card-action btn-add-cart" title="Dodaj u korpu">
+                                    <i class="fa-solid fa-cart-plus"></i> Kupi
+                                </button>
+                            </form>
+                            
+                            <!-- Disabled Add to Cart if out of stock -->
+                            <button class="btn btn-card-action btn-add-cart disabled" th:if="${toy.stockQuantity == 0}" disabled>
+                                <i class="fa-solid fa-ban"></i> Nema zaliha
+                            </button>
+
+                            <div class="admin-actions">
+                                <a th:href="@{/toys/edit/{id}(id=${toy.id})}" class="btn btn-card-action btn-edit" title="Izmeni igračku">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                
+                                <form th:action="@{/toys/delete/{id}(id=${toy.id})}" method="post" class="delete-form" onsubmit="return confirm('Da li ste sigurni da želite da obrišete ovu igračku?');">
+                                    <button type="submit" class="btn btn-card-action btn-delete" title="Obriši igračku">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>

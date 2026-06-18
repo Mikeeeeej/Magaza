@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: html_head(${toy.name})}"></head>
+<body class="dark-theme">
+
+    <!-- Navbar -->
+    <header th:replace="~{fragments :: navbar}"></header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container detail-container">
+            
+            <!-- Breadcrumbs / Back button -->
+            <div class="back-nav">
+                <a th:href="@{/}" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Nazad na prodavnicu</a>
+            </div>
+
+            <!-- Review Status Messages -->
+            <div class="alert-container" th:if="${reviewSuccess != null}">
+                <div class="alert alert-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span th:text="${reviewSuccess}">Success message</span>
+                </div>
+            </div>
+            <div class="alert-container" th:if="${reviewError != null}">
+                <div class="alert alert-danger">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span th:text="${reviewError}">Error message</span>
+                </div>
+            </div>
+
+            <!-- Toy Main Specifications -->
+            <section class="toy-detail-grid">
+                
+                <!-- Toy Image Column -->
+                <div class="detail-image-card">
+                    <div class="detail-age-badge" th:text="'Uzrast: ' + ${toy.ageRange}">Uzrast: 8+</div>
+                    <img th:src="${toy.imageUrl}" th:alt="${toy.name}" class="detail-image">
+                </div>
+
+                <!-- Toy Specs Column -->
+                <div class="detail-info-card">
+                    <h1 class="detail-title" th:text="${toy.name}">Naziv Igračke</h1>
+                    
+                    <!-- Average Rating -->
+                    <div class="detail-rating" th:if="${avgRating > 0}">
+                        <div class="stars">
+                            <!-- Full stars -->
+                            <i class="fa-solid fa-star" th:each="i : ${#numbers.sequence(1, T(java.lang.Math).round(avgRating))}"></i>
+                            <!-- Empty stars -->
+                            <i class="fa-regular fa-star" th:each="i : ${#numbers.sequence(T(java.lang.Math).round(avgRating) + 1, 5)}" th:if="${T(java.lang.Math).round(avgRating) < 5}"></i>
+                        </div>
+                        <span class="rating-value" th:text="${#numbers.formatDecimal(avgRating, 1, 1) + ' / 5.0'}">4.5 / 5.0</span>
+                    </div>
+                    <div class="detail-rating no-reviews" th:if="${avgRating == 0}">
+                        <span class="no-rating-text"><i class="fa-solid fa-star-half-stroke"></i> Još uvek nema ocena</span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="detail-price-wrapper">
+                        <span class="detail-price" th:text="${#numbers.formatDecimal(toy.price, 1, 'POINT', 2, 'COMMA') + ' RSD'}">3.499,00 RSD</span>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Description -->
+                    <div class="detail-description">
+                        <h3>Opis Proizvoda</h3>
+                        <p th:text="${toy.description}">Detaljan opis...</p>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Meta specifications -->
+                    <div class="detail-specs-list">
+                        <div class="spec-item" th:if="${category != null}">
+                            <span class="spec-label">Kategorija:</span>
+                            <span class="spec-value">
+                                <a th:href="@{/(cat=${category.id})}" class="spec-link">
+                                    <i th:class="'fa-solid fa-' + ${category.icon}"></i> <span th:text="${category.name}">Kategorija</span>
+                                </a>
+                            </span>
+                        </div>
+                        <div class="spec-item" th:if="${manufacturer != null}">
+                            <span class="spec-label">Proizvođač:</span>
+                            <span class="spec-value">
+                                <span th:text="${manufacturer.name}">Hasbro</span> 
+                                <a th:href="${manufacturer.website}" target="_blank" class="brand-link" title="Poseti zvanični sajt">
+                                    (<span th:text="${manufacturer.country}">SAD</span> <i class="fa-solid fa-external-link-alt"></i>)
+                                </a>
+                            </span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Status zaliha:</span>
+                            <span class="spec-value">
+                                <span class="toy-stock in-stock" th:if="${toy.stockQuantity > 0}">
+                                    <i class="fa-solid fa-circle-check"></i> <span th:text="${toy.stockQuantity} + ' komada dostupno'">15 komada</span>
+                                </span>
+                                <span class="toy-stock out-of-stock" th:if="${toy.stockQuantity == 0}">
+                                    <i class="fa-solid fa-circle-xmark"></i> Trenutno nema na zalihama
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Cart and Admin controls -->
+                    <div class="detail-actions">
+                        <form th:action="@{/cart/add}" method="post" class="detail-cart-form" th:if="${toy.stockQuantity > 0}">
+                            <input type="hidden" name="toyId" th:value="${toy.id}">
+                            <div class="quantity-selector">
+                                <label for="quantity">Količina:</label>
+                                <input type="number" id="quantity" name="quantity" value="1" min="1" th:max="${toy.stockQuantity}" class="qty-input">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-add-cart-large">
+                                <i class="fa-solid fa-cart-arrow-down"></i> Dodaj u korpu
+                            </button>
+                        </form>
+
+                        <div class="admin-detail-actions">
+                            <a th:href="@{/toys/edit/{id}(id=${toy.id})}" class="btn btn-secondary btn-edit-large">
+                                <i class="fa-solid fa-pen-to-square"></i> Izmeni detalje
+                            </a>
+                            <form th:action="@{/toys/delete/{id}(id=${toy.id})}" method="post" class="delete-form" onsubmit="return confirm('Da li ste sigurni da želite da obrišete ovu igračku?');">
+                                <button type="submit" class="btn btn-delete btn-delete-large">
+                                    <i class="fa-solid fa-trash"></i> Obriši igračku
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section class="reviews-section">
+                <h2 class="section-title"><i class="fa-solid fa-comments"></i> Recenzije kupaca</h2>
+                
+                <div class="reviews-grid">
+                    
+                    <!-- Reviews List -->
+                    <div class="reviews-list-card">
+                        <h3>Utisci i komentari</h3>
+                        
+                        <div class="empty-reviews" th:if="${#lists.isEmpty(reviews)}">
+                            <i class="fa-solid fa-comments-dollar"></i>
+                            <p>Budi prvi koji će oceniti ovaj proizvod!</p>
+                        </div>
+
+                        <div class="reviews-container" th:if="${not #lists.isEmpty(reviews)}">
+                            <div class="review-item" th:each="rev : ${reviews}">
+                                <div class="review-header">
+                                    <span class="reviewer-name" th:text="${rev.reviewerName}">Marko P.</span>
+                                    <span class="review-date" th:text="${#temporals.format(rev.date, 'dd.MM.yyyy.')}">18.06.2026.</span>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fa-solid fa-star" th:each="i : ${#numbers.sequence(1, rev.rating)}"></i>
+                                    <i class="fa-regular fa-star" th:each="i : ${#numbers.sequence(rev.rating + 1, 5)}" th:if="${rev.rating < 5}"></i>
+                                </div>
+                                <p class="review-comment" th:text="${rev.comment}">Odlična igra!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Review Form Card -->
+                    <div class="add-review-card">
+                        <h3>Napiši recenziju</h3>
+                        <form th:action="@{/toys/{id}/review(id=${toy.id})}" method="post" th:object="${newReview}" class="review-form">
+                            <div class="form-group">
+                                <label for="reviewerName">Vaše ime *</label>
+                                <input type="text" id="reviewerName" th:field="*{reviewerName}" class="form-control" required placeholder="Unesite Vaše ime">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Ocena *</label>
+                                <div class="rating-select">
+                                    <label class="rating-radio">
+                                        <input type="radio" name="rating" value="5" th:field="*{rating}" checked> 5 <i class="fa-solid fa-star text-amber"></i>
+                                    </label>
+                                    <label class="rating-radio">
+                                        <input type="radio" name="rating" value="4" th:field="*{rating}"> 4 <i class="fa-solid fa-star text-amber"></i>
+                                    </label>
+                                    <label class="rating-radio">
+                                        <input type="radio" name="rating" value="3" th:field="*{rating}"> 3 <i class="fa-solid fa-star text-amber"></i>
+                                    </label>
+                                    <label class="rating-radio">
+                                        <input type="radio" name="rating" value="2" th:field="*{rating}"> 2 <i class="fa-solid fa-star text-amber"></i>
+                                    </label>
+                                    <label class="rating-radio">
+                                        <input type="radio" name="rating" value="1" th:field="*{rating}"> 1 <i class="fa-solid fa-star text-amber"></i>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="comment">Vaš komentar *</label>
+                                <textarea id="comment" th:field="*{comment}" rows="4" class="form-control" required placeholder="Napišite Vaše utiske o proizvodu..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Pošalji recenziju</button>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>

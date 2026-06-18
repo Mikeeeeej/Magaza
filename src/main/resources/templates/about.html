@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: html_head('O nama')}"></head>
+<body class="dark-theme">
+
+    <!-- Navbar -->
+    <header th:replace="~{fragments :: navbar}"></header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container about-container">
+            
+            <section class="about-hero">
+                <h1>O nama - Magaza Toy Store</h1>
+                <p class="about-subtitle">Vaša omiljena destinacija za igru i zabavu!</p>
+            </section>
+
+            <section class="about-content">
+                <div class="about-card">
+                    <h2>Naša priča</h2>
+                    <p>Magaza je osnovana sa ciljem da vrati osmehe na lica dece i odraslih. Verujemo da igračka nije samo predmet, već ključ za razvoj kreativnosti, logike i socijalnih veština. Zato smo pažljivo odabrali asortiman koji obuhvata najpoznatije brendove društvenih igara, uzbudljivih kartaških igara i edukativnih setova.</p>
+                </div>
+
+                <div class="about-card">
+                    <h2>Akademski Projekat</h2>
+                    <p>Ova aplikacija predstavlja <strong>Prvi projektni zadatak</strong> iz predmeta <strong>IT355 - Web sistemi 2</strong> na Univerzitetu Metropolitan u Beogradu.</p>
+                    
+                    <h3>Karakteristike Aplikacije:</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check text-primary"></i> <strong>Spring Boot MVC:</strong> Robusna Java arhitektura za web aplikaciju.</li>
+                        <li><i class="fa-solid fa-check text-primary"></i> <strong>Thymeleaf:</strong> Dinamičko renderovanje sadržaja na strani servera.</li>
+                        <li><i class="fa-solid fa-check text-primary"></i> <strong>Application Scope (In-Memory DB):</strong> Siguran višekorisnički rad bez potrebe za eksternom bazom podataka.</li>
+                        <li><i class="fa-solid fa-check text-primary"></i> <strong>Full CRUD:</strong> Mogućnost kreiranja, čitanja, izmene i brisanja igračaka sa kontrolnim proverama.</li>
+                        <li><i class="fa-solid fa-check text-primary"></i> <strong>Korpa i Recenzije:</strong> Potpuno funkcionalan šoping sistem i sistem za ocenjivanje.</li>
+                        <li><i class="fa-solid fa-check text-primary"></i> <strong>Moderni CSS:</strong> Odzivan (responsive) tamni mod sa prijatnim prelazima.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="brands-section">
+                <h2>Brendovi i partneri koje zastupamo</h2>
+                <div class="brands-grid">
+                    <div class="brand-card" th:each="brand : ${manufacturers}">
+                        <h3 th:text="${brand.name}">LEGO</h3>
+                        <p th:text="'Poreklo: ' + ${brand.country}">Danska</p>
+                        <a th:href="${brand.website}" target="_blank" class="btn btn-secondary btn-sm"><i class="fa-solid fa-link"></i> Poseti sajt</a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>
