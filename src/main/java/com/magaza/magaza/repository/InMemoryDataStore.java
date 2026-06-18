@@ -1,6 +1,7 @@
 package com.magaza.magaza.repository;
 
 import com.magaza.magaza.model.*;
+import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.ApplicationScope;
 import jakarta.annotation.PostConstruct;
 
@@ -9,6 +10,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicLong;
 
+@Component
 @ApplicationScope
 public class InMemoryDataStore {
     private final List<Category> categories = new CopyOnWriteArrayList<>();
