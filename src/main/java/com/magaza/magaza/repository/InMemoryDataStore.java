@@ -61,7 +61,7 @@ public class InMemoryDataStore {
                 3499.99,
                 15,
                 "8+",
-                "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?w=600&auto=format&fit=crop"
+                "https://media.istockphoto.com/id/525878695/photo/monopoly-game-in-play-money-dice-pieces-and-cards.jpg?s=612x612&w=0&k=20&c=ITBId7oJQXJ4Q8Uw2TWtmengtGYv_A2Cqm73r6h-2Mg="
         );
         Toy catan = new Toy(
                 toyIdGenerator.getAndIncrement(),
@@ -72,7 +72,7 @@ public class InMemoryDataStore {
                 4599.99,
                 8,
                 "10+",
-                "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=600&auto=format&fit=crop"
+                "https://media.istockphoto.com/id/522875360/photo/house-buying-dangers.jpg?s=612x612&w=0&k=20&c=GONKJ4Hj1NMC1BDRSGly2ngOYxJYue5ek0b9BFEonj4="
         );
         Toy yugioh = new Toy(
                 toyIdGenerator.getAndIncrement(),
@@ -83,7 +83,7 @@ public class InMemoryDataStore {
                 3999.00,
                 20,
                 "6+",
-                "https://images.unsplash.com/photo-1606500465376-1a8867cb4290?w=600&auto=format&fit=crop"
+                "https://c8.alamy.com/comp/PMAJR0/yu-gi-oh-the-movie-2004-poster-PMAJR0.jpg"
         );
         Toy uno = new Toy(
                 toyIdGenerator.getAndIncrement(),
@@ -94,7 +94,7 @@ public class InMemoryDataStore {
                 899.99,
                 50,
                 "7+",
-                "https://images.unsplash.com/photo-1606500465376-1a8867cb4290?w=600&auto=format&fit=crop"
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToztfWbe8VCSEK_iwqmkSUFM0NIo-0YJja6-TCMcb2g7hqPLk3MNgFGuE&s"
         );
         Toy legoCastle = new Toy(
                 toyIdGenerator.getAndIncrement(),
@@ -105,7 +105,7 @@ public class InMemoryDataStore {
                 18999.00,
                 5,
                 "9+",
-                "https://images.unsplash.com/photo-1585366119957-e5733f3c7f76?w=600&auto=format&fit=crop"
+                "https://media.istockphoto.com/id/1796765292/fr/photo/blocs-de-construction-en-plastique-color%C3%A9s-plaisir-et-%C3%A9ducation.jpg?s=612x612&w=0&k=20&c=y4bjUp22U09a3UNTKpFI4kaQkIP1LsE34txGuqhJw6s="
         );
         Toy teddyBear = new Toy(
                 toyIdGenerator.getAndIncrement(),
@@ -116,7 +116,7 @@ public class InMemoryDataStore {
                 2999.00,
                 12,
                 "0+",
-                "https://images.unsplash.com/photo-1559251606-c623743a6d76?w=600&auto=format&fit=crop"
+                "https://media.istockphoto.com/id/909772478/photo/brown-teddy-bear-isolated-in-front-of-a-white-background.jpg?s=612x612&w=0&k=20&c=F4252bOrMfRTB8kWm2oM2jlb9JXY08tKCaO5G_ms1Uw="
         );
         Toy rubik = new Toy(
                 toyIdGenerator.getAndIncrement(),
@@ -127,7 +127,7 @@ public class InMemoryDataStore {
                 1499.50,
                 30,
                 "8+",
-                "https://images.unsplash.com/photo-1591815302525-753a9cbd3455?w=600&auto=format&fit=crop"
+                "https://t4.ftcdn.net/jpg/03/03/94/09/360_F_303940952_GxpcN7XZQJN4fc8brvfpksWqFeDWWeUc.jpg"
         );
 
         toys.add(monopoly);
